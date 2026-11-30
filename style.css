@@ -1602,3 +1602,14 @@ img { max-width: 100%; }
   .hero__edition-row { justify-content: flex-start; gap: 24px; }
   .hero__edition, .hero__lieu { letter-spacing: 4px; }
 }
+
+/* ── Bouton « Réserver ma place » à côté de « J'y serai » ── */
+.btn-row .btn-jyserai { display: inline-flex; align-items: center; justify-content: center; font-weight: 700; }
+.btn-row .btn-jyserai:hover { background: transparent; color: #fff; border-color: #fff; }
+.btn-row .btn-jyserai, .btn-row .btn-reservation { width: 340px; padding-left: 16px; padding-right: 16px; }
+@media (max-width: 768px) {
+  .btn-row .btn-jyserai, .btn-row .btn-reservation { min-width: 0; width: 100%; }
+}
+@media (max-width: 360px) {
+  .btn-row .btn-jyserai, .btn-row .btn-reservation { letter-spacing: 1.5px; }
+}

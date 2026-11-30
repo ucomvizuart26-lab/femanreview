@@ -157,20 +157,16 @@ document.getElementById('contactBtn')?.addEventListener('click', function() {
 });
 
 /* GALERIE */
-document.getElementById('block-photos').addEventListener('click', () => {
+document.getElementById('block-photos')?.addEventListener('click', () => {
   document.getElementById('page-photos').classList.add('open');
   document.body.style.overflow = 'hidden';
 });
 
-document.getElementById('block-videos').addEventListener('click', () => {
+document.getElementById('block-videos')?.addEventListener('click', () => {
   document.getElementById('page-videos').classList.add('open');
   document.body.style.overflow = 'hidden';
 });
 
-document.getElementById('block-direction').addEventListener('click', () => {
-  document.getElementById('page-direction').classList.add('open');
-  document.body.style.overflow = 'hidden';
-});
 
 document.querySelectorAll('.galerie-back').forEach(btn => {
   btn.addEventListener('click', () => {

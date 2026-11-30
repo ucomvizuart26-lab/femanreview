@@ -46,14 +46,14 @@
   "organizer": { "@type": "Organization", "name": "NAC (Nantes Afrique Culture)", "url": "https://feman-nantes.com/", "email": "contact@feman-nantes.com" }
 }
 </script>
-<script data-goatcounter="https://femannantes.goatcounter.com/count" src="./goatcounter.js?v=20261130k" async></script>
+<script data-goatcounter="https://femannantes.goatcounter.com/count" src="./goatcounter.js?v=20261130l" async></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="./style.css?v=20261130k">
-<script src="./emailjs.min.js?v=20261130k" defer></script>
-<script src="./script.js?v=20261130k" defer></script>
+<link rel="stylesheet" href="./style.css?v=20261130l">
+<script src="./emailjs.min.js?v=20261130l" defer></script>
+<script src="./script.js?v=20261130l" defer></script>
 </head>
 <body>
   <!-- SPLASH SCREEN -->
@@ -84,7 +84,7 @@
 }
 </style>
 
-<script src="./splash.js?v=20261130k"></script>
+<script src="./splash.js?v=20261130l"></script>
   
 <!-- ══ NAVBAR ══ -->
 <nav class="navbar" id="navbar">
@@ -99,6 +99,7 @@
     <li><a href="#apropos"     class="nav-link">À propos</a></li>
     <li><a href="#programme"   class="nav-link">Programme</a></li>
     <li><a href="#galerie" class="nav-link">Galerie</a></li>
+    <li><a href="#equipe" class="nav-link">Équipe</a></li>
     
     <li><a href="#partenaires" class="nav-link">Partenaires</a></li>
     
@@ -320,29 +321,24 @@ Confirmer ma réservation
     <h2 class="section-title">Photos <em>&</em> Vidéos</h2>
     <p class="section-subtitle">Explorez les moments forts du FEMAN en images et en vidéos.</p>
     <div class="galerie-blocks">
-      <div class="galerie-block" id="block-photos">
-        <div class="galerie-block-inner">
-          <div class="galerie-block-icon">📷</div>
-          <div class="galerie-block-label">Photos</div>
-          <div class="galerie-block-sub">Voir la galerie</div>
-        </div>
-      </div>
-      <div class="galerie-block" id="block-videos">
-        <div class="galerie-block-inner">
-          <div class="galerie-block-icon">🎬</div>
-          <div class="galerie-block-label">Vidéos</div>
-          <div class="galerie-block-sub">Voir les vidéos</div>
-        </div>
-      </div>
-      <div class="galerie-block" id="block-direction">
-        <div class="galerie-block-inner">
-          <div class="galerie-block-icon">
-  <img src="images/icon-direction.png" style="width:56px;height:56px;object-fit:contain;filter:drop-shadow(0px 4px 8px rgba(0,0,0,0.5)) drop-shadow(0px 2px 3px rgba(255,255,255,0.15));"/>
-</div>
-          <div class="galerie-block-label">Direction</div>
-          <div class="galerie-block-sub">L'équipe organisatrice</div>
-        </div>
-      </div>
+      <button type="button" class="galerie-block" id="block-photos" aria-label="Ouvrir la galerie photos">
+        <span class="galerie-block-bg" style="background-image:url('images/galerie/IMG-20260602-WA0016.jpg')"></span>
+        <span class="galerie-block-inner">
+          <span class="galerie-block-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg></span>
+          <span class="galerie-block-label">Photos</span>
+          <span class="galerie-block-sub">8 photos de la 1ʳᵉ édition</span>
+          <span class="galerie-block-cta">Voir la galerie <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
+      <button type="button" class="galerie-block" id="block-videos" aria-label="Ouvrir les vidéos">
+        <span class="galerie-block-bg" style="background-image:url('images/galerie/IMG-20260610-WA0023.jpg')"></span>
+        <span class="galerie-block-inner">
+          <span class="galerie-block-icon galerie-block-icon--play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg></span>
+          <span class="galerie-block-label">Vidéos</span>
+          <span class="galerie-block-sub">4 vidéos du festival</span>
+          <span class="galerie-block-cta">Voir les vidéos <span aria-hidden="true">→</span></span>
+        </span>
+      </button>
     </div>
   </div>
 </section>
@@ -391,14 +387,13 @@ Confirmer ma réservation
   </div>
 </div>
 
-<!-- PAGE DIRECTION -->
-<div class="galerie-page" id="page-direction">
-  <div class="galerie-page-header">
-    <button class="galerie-back" id="back-direction">← Retour</button>
-    <h2>Direction</h2>
-  </div>
-  <div class="direction-grid">
-
+<!-- ══ ÉQUIPE ══ -->
+<section class="section section-equipe" id="equipe">
+  <div class="container">
+    <div class="section-tag light">L'équipe</div>
+    <h2 class="section-title white">Les visages <em>du FEMAN</em></h2>
+    <p class="section-subtitle white">Un projet porté par l'association NAC (Nantes Afrique Culture) et une équipe de bénévoles passionnés.</p>
+    <div class="equipe-featured">
     <div class="direction-card direction-featured">
       <div class="direction-avatar" style="background-image:url('images/galerie/Guillaume-Verges.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-info">
@@ -407,99 +402,86 @@ Confirmer ma réservation
         <p class="direction-bio">Journaliste ivoirien de renommée internationale, établi à Nantes depuis 2015. Auteur de la biographie de Magic System, fondateur du média Actupeople.net. Ancien conseiller en communication d'Alpha Blondy.</p>
       </div>
     </div>
-
+    </div>
+    <div class="direction-grid">
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Leon-Teoquet.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Leon Teoquet</div>
       <div class="direction-role">Président du Conseil d'Administration</div>
       <p class="direction-bio">Artiste musicien, membre du groupe Les Frères 2 Misère.</p>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Sylla-Djakiss.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Sylla Zakaria-Djakiss</div>
       <div class="direction-role">Vice-Président chargé du sponsoring & Trésorier Général</div>
       <p class="direction-bio">Chef d'entreprise, trésorier de l'association NAC.</p>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Didier-K.-Belos.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Didier K. Belos</div>
       <div class="direction-role">Secrétaire Général</div>
       <p class="direction-bio">Journaliste, diplômé de l'Université d'Abidjan Cocody. Pierre angulaire du comité d'organisation.</p>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Pacome-Koula.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Pacôme Koula</div>
       <div class="direction-role">Vice-Président chargé de l'Organisation</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Edwige-Koffi.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Edwige Koffi</div>
       <div class="direction-role">Vice-Présidente chargée des Relations Institutionnelles</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Jean-Bedel-Bahi.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Jean Bedel Bahi</div>
       <div class="direction-role">Vice-Président chargé des Relations avec les Associations</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Jessica-Nongo.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Jessica Nongo</div>
       <div class="direction-role">Secrétaire Générale Adjointe</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Rachelle-Poulissi.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Rachelle Poulissi</div>
       <div class="direction-role">Trésorière Adjointe</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Serge-Mahillet.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Serge Mahillet</div>
       <div class="direction-role">Vice-Président chargé de la logistique</div>
       <p class="direction-bio">Artiste chanteur évoluant dans la sphère musicale depuis plus de trois décennies.</p>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Cyriaque-Richard.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Cyriaque Richard</div>
       <div class="direction-role">Vice-Président en charge des Exposants</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Mahamadou-Zango-Bill.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Mahamadou Zango</div>
       <div class="direction-role">Vice-Président chargé de la Sécurité</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Gaelle-kone.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Gaëlle Koné</div>
       <div class="direction-role">Vice-Présidente chargée de l'Événementiel</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar" style="background-image:url('images/galerie/Adeline-Beauvais.jpg');background-size:cover;background-position:center;"></div>
       <div class="direction-name">Adeline Beauvais</div>
       <div class="direction-role">Vice-Présidente chargée des Stands</div>
     </div>
-
     <div class="direction-card">
       <div class="direction-avatar">JL</div>
       <div class="direction-name">Jérôme Leyrissoux</div>
       <div class="direction-role">Régisseur Général</div>
     </div>
-
+    </div>
   </div>
-  <p class="direction-assoc">Un projet porté par l'association <strong>NAC (Nantes Afrique Culture)</strong></p>
-</div>
-  
+</section>
+
 <!-- ══ PARTENAIRES ══ -->
 <section class="section section-partenaires" id="partenaires">
   <div class="container">

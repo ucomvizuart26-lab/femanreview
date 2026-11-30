@@ -1808,3 +1808,9 @@ img { max-width: 100%; }
   .section-equipe .direction-role { font-size: 9px; letter-spacing: 1.5px; }
   .section-equipe .direction-bio { font-size: 12.5px; }
 }
+
+/* Mots en majuscules mis en valeur : police simple et lisible (pas d'écriture script) */
+.section-title em.em-caps {
+  font-family: 'Montserrat', 'DM Sans', Helvetica, Arial, sans-serif;
+  font-weight: 800; font-size: 1em; letter-spacing: 1px;
+}

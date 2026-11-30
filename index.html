@@ -1,35 +1,58 @@
 <!DOCTYPE html>
-<html lang="en">
-
-  <head>
-    <meta charset="UTF-8">
-    <title>FEMAN</title>
-    <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-J648EW0CPN"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-J648EW0CPN');
-</script><link rel="stylesheet" href="./style.css">
-
-  </head>
-    
-  <body>
-  <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>FEMAN 2026 — Festival des Musiques Africaines de Nantes</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://img.youtube.com https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://api.emailjs.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>FEMAN 2027 | Festival des Musiques Africaines de Nantes</title>
+<meta name="description" content="FEMAN, le Festival des Musiques Africaines de Nantes : musique live, gastronomie, défilés et exposants au Parc de Malakoff, du 13 au 15 août 2027.">
+<link rel="canonical" href="https://feman-nantes.com/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="FEMAN">
+<meta property="og:url" content="https://feman-nantes.com/">
+<meta property="og:title" content="FEMAN 2027 | Festival des Musiques Africaines de Nantes">
+<meta property="og:description" content="Musique live, gastronomie, défilés et exposants au Parc de Malakoff, du 13 au 15 août 2027.">
+<meta property="og:image" content="https://feman-nantes.com/images/og-feman.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://feman-nantes.com/images/og-feman.jpg">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/images/favicon-48.png">
+<link rel="icon" type="image/png" sizes="512x512" href="/images/icon-512.png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<meta name="theme-color" content="#0a1628">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Event",
+  "name": "FEMAN 2027, Festival des Musiques Africaines de Nantes",
+  "description": "Musique live, gastronomie africaine, défilés, jeux et exposants pendant trois jours au Parc de Malakoff à Nantes.",
+  "startDate": "2027-08-13T12:00:00+02:00",
+  "endDate": "2027-08-15T21:00:00+02:00",
+  "eventStatus": "https://schema.org/EventScheduled",
+  "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+  "location": {
+    "@type": "Place",
+    "name": "Parc de Malakoff",
+    "address": { "@type": "PostalAddress", "addressLocality": "Nantes", "postalCode": "44000", "addressCountry": "FR" }
+  },
+  "image": ["https://feman-nantes.com/images/og-feman.jpg"],
+  "url": "https://feman-nantes.com/",
+  "organizer": { "@type": "Organization", "name": "NAC (Nantes Afrique Culture)", "url": "https://feman-nantes.com/", "email": "contact@feman-nantes.com" }
+}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-J648EW0CPN"></script>
+<script src="./ga.js?v=20261130a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="feman.css">
-  <style>
-
-</style>
-  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+<link rel="stylesheet" href="./style.css?v=20261130a">
+<script src="./emailjs.min.js?v=20261130a" defer></script>
+<script src="./script.js?v=20261130a" defer></script>
 </head>
 <body>
   <!-- SPLASH SCREEN -->
@@ -60,51 +83,12 @@
 }
 </style>
 
-<script>
-(function() {
-  var splash = document.getElementById('splash');
-  var path = document.getElementById('wave-path');
-  var start = null;
-  var duration = 4000;
-
-  document.body.style.overflow = 'hidden';
-
-  function animateWave(timestamp) {
-    if (!start) start = timestamp;
-    var elapsed = timestamp - start;
-    var progress = Math.min(elapsed / duration, 1);
-    var fill = 200 - (progress * 200);
-    var waveAmp = 7 * Math.sin(progress * Math.PI * 3) * (1 - progress * 0.8);
-    path.setAttribute('d',
-      'M0,' + (fill + waveAmp) +
-      ' C50,' + (fill + waveAmp) + ' 80,' + (fill - waveAmp) + ' 120,' + (fill + waveAmp) +
-      ' C150,' + (fill + waveAmp) + ' 175,' + (fill - waveAmp * 0.5) + ' 200,' + fill +
-      ' L200,200 L0,200 Z'
-    );
-    if (progress < 1) {
-      requestAnimationFrame(animateWave);
-    } else {
-      path.setAttribute('d', 'M0,0 L200,0 L200,200 L0,200 Z');
-      setTimeout(function() {
-        document.body.style.overflow = '';
-        splash.style.opacity = '0';
-        setTimeout(function() {
-          splash.style.display = 'none';
-        }, 1000);
-      }, 800);
-    }
-  }
-
-  setTimeout(function() {
-    requestAnimationFrame(animateWave);
-  }, 300);
-})();
-</script>
+<script src="./splash.js?v=20261130a"></script>
   
 <!-- ══ NAVBAR ══ -->
 <nav class="navbar" id="navbar">
   <div class="nav-logo">
-    <img src="images/FEMAN-2-large-on-wht.jpg" alt="FEMAN — Festival des Musiques Africaines de Nantes">
+    <img src="images/FEMAN-2-large-on-wht.jpg" alt="FEMAN, Festival des Musiques Africaines de Nantes">
   </div>
   <button class="hamburger" id="hamburger" aria-label="Menu">
     <span></span><span></span><span></span>
@@ -123,6 +107,7 @@
 
 <!-- ══ HERO ══ -->
 <section class="hero" id="accueil">
+  <h1 class="sr-only">FEMAN 2027, Festival des Musiques Africaines de Nantes, du 13 au 15 août au Parc de Malakoff</h1>
   <div class="hero__bg"></div>
   <div class="hero__overlay"></div>
   
@@ -198,11 +183,7 @@
 <!-- MODALE RESERVATION -->
 <div id="modaleReservation" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;">
   <div style="background:#0a1628;border-radius:16px;padding:40px 32px;width:90%;max-width:480px;position:relative;">
-    <button <button onclick="
-  const m = document.getElementById('modaleReservation');
-  m.style.opacity='0';
-  setTimeout(() => m.style.display='none', 400);
-" style="position:absolute;top:16px;right:20px;background:transparent;border:none;color:white;font-size:24px;cursor:pointer;">✕</button>
+    <button type="button" class="modale-close" data-close="modaleReservation" aria-label="Fermer" style="position:absolute;top:16px;right:20px;background:transparent;border:none;color:white;font-size:24px;cursor:pointer;">✕</button>
     <h3 style="color:white;font-size:20px;font-weight:700;margin-bottom:8px;">Réserver ma place</h3>
     <p style="color:rgba(255,255,255,0.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;">FEMAN 2026 · Entrée Gratuite</p>
     <div style="display:flex;flex-direction:column;gap:16px;">
@@ -210,11 +191,7 @@
       <input id="res-prenom" type="text" placeholder="Prénom" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
       <input id="res-email" type="email" placeholder="Email" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
       <input id="res-places" type="number" placeholder="Nombre de places" min="1" max="10" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
-      <button id="btnEnvoyerReservation" style="background:transparent;color:#e55a00;border:1.5px solid #e55a00;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;transition:all .2s;" 
-onmousedown="this.style.background='#e55a00';this.style.color='white';" 
-onmouseup="this.style.background='transparent';this.style.color='#e55a00';"
-ontouchstart="this.style.background='#e55a00';this.style.color='white';"
-ontouchend="this.style.background='transparent';this.style.color='#e55a00';">
+      <button id="btnEnvoyerReservation" style="background:transparent;color:#e55a00;border:1.5px solid #e55a00;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;transition:all .2s;" class="btn-modale-confirm">
 Confirmer ma réservation
 </button>
     </div>
@@ -225,11 +202,7 @@ Confirmer ma réservation
   <!-- MODALE RESERVATION CONFERENCE -->
 <div id="modaleConference" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99999;align-items:center;justify-content:center;">
   <div style="background:#0a1628;border-radius:16px;padding:40px 32px;width:90%;max-width:480px;position:relative;">
-    <button onclick="
-  const m = document.getElementById('modaleConference');
-  m.style.opacity='0';
-  setTimeout(() => m.style.display='none', 400);
-" style="position:absolute;top:16px;right:20px;background:transparent;border:none;color:white;font-size:24px;cursor:pointer;">✕</button>
+    <button type="button" class="modale-close" data-close="modaleConference" aria-label="Fermer" style="position:absolute;top:16px;right:20px;background:transparent;border:none;color:white;font-size:24px;cursor:pointer;">✕</button>
     <h3 style="color:white;font-size:20px;font-weight:700;margin-bottom:8px;">Réserver ma place à la conférence</h3>
     <p style="color:rgba(255,255,255,0.5);font-size:12px;letter-spacing:2px;text-transform:uppercase;margin-bottom:28px;">FEMAN 2026 · Conférence Immobilier & Foncier</p>
     <div style="display:flex;flex-direction:column;gap:16px;">
@@ -237,11 +210,7 @@ Confirmer ma réservation
       <input id="conf-prenom" type="text" placeholder="Prénom" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
       <input id="conf-email" type="email" placeholder="Email" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
       <input id="conf-places" type="number" placeholder="Nombre de places" min="1" max="10" style="padding:14px 18px;border:1px solid rgba(255,255,255,0.1);border-radius:6px;background:rgba(255,255,255,0.04);color:white;font-size:14px;outline:none;">
-      <button id="btnEnvoyerConference" style="background:transparent;color:#e55a00;border:1.5px solid #e55a00;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;transition:all .2s;"
-onmousedown="this.style.background='#e55a00';this.style.color='white';"
-onmouseup="this.style.background='transparent';this.style.color='#e55a00';"
-ontouchstart="this.style.background='#e55a00';this.style.color='white';"
-ontouchend="this.style.background='transparent';this.style.color='#e55a00';">
+      <button id="btnEnvoyerConference" style="background:transparent;color:#e55a00;border:1.5px solid #e55a00;font-size:12px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:14px;border-radius:4px;cursor:pointer;transition:all .2s;" class="btn-modale-confirm">
 Confirmer ma réservation
 </button>
     </div>
@@ -694,6 +663,7 @@ Confirmer ma réservation
         </div>
       </div>
       <div class="contact-form" id="contactForm">
+        <input type="text" class="hp-field" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
         <div class="form-row">
           <div class="form-group">
             <label>Nom</label>
@@ -749,9 +719,4 @@ Confirmer ma réservation
 </footer>
 
 </body>
-</html>
-    <script  src="./script.js"></script>
-
-  </body>
-  
 </html>

@@ -1551,3 +1551,8 @@ img { max-width: 100%; }
   .visuels-frame {
     max-width: calc(100% - 32px);
   }
+
+/* ── Accessibilité, anti-spam et modales (sans JavaScript en ligne) ── */
+.sr-only { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.hp-field { position: absolute !important; left: -9999px; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.btn-modale-confirm:active { background: #e55a00 !important; color: #fff !important; }

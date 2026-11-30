@@ -85,14 +85,14 @@ function showToast(msg, color = '#3d8b2a') {
   toast.textContent = msg;
   Object.assign(toast.style, {
     position:'fixed', top:'28px', right:'28px', background: color, color:'white',
-    padding:'14px 24px', borderRadius:'10px', fontSize:'14px', fontWeight:'700',
+    padding:'14px 24px', borderRadius:'10px', maxWidth:'calc(100vw - 56px)', fontSize:'14px', fontWeight:'700',
     zIndex:'999999', boxShadow:'0 8px 30px rgba(0,0,0,0.3)',
     opacity:'0', transform:'translateY(-16px)', transition:'all 0.35s ease',
     fontFamily:"'DM Sans', sans-serif"
   });
   document.body.appendChild(toast);
   setTimeout(() => { toast.style.opacity='1'; toast.style.transform='translateY(0)'; }, 10);
-  setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateY(-16px)'; setTimeout(() => toast.remove(), 350); }, 2800);
+  setTimeout(() => { toast.style.opacity='0'; toast.style.transform='translateY(-16px)'; setTimeout(() => toast.remove(), 350); }, msg.length > 60 ? 7000 : 2800);
 }
 
 /* ── INSCRIPTION ── */
@@ -104,16 +104,19 @@ document.getElementById('inscBtn')?.addEventListener('click', function() {
 });
 
 /* ── CONTACT FORM ── */
+const ERREUR_ENVOI = 'Envoi impossible pour le moment. Écrivez-nous sur WhatsApp au +33 6 95 15 53 19 ou à contact@feman-nantes.com.';
 document.getElementById('contactBtn')?.addEventListener('click', function() {
-  console.log('🔴 CONTACT FORM DÉCLENCHÉ');
   const form = document.querySelector('.contact-form');
+  // Champ piège anti-robots : rempli = robot, on ignore
+  const honey = form.querySelector('.hp-field');
+  if (honey && honey.value) return;
   const nom = form.querySelector('input[placeholder="Votre nom"]').value.trim();
   const prenom = form.querySelector('input[placeholder="Votre prénom"]').value.trim();
   const email = form.querySelector('input[type="email"]').value.trim();
   const objet = document.getElementById('selectObjet').value.trim();
   const message = form.querySelector('textarea').value.trim();
 
-  const inputs = form.querySelectorAll('input, textarea');
+  const inputs = form.querySelectorAll('input:not(.hp-field), textarea');
   let valid = true;
   inputs.forEach(input => {
     input.style.borderColor = input.value.trim() ? '#3d8b2a' : '#e55a00';
@@ -127,6 +130,10 @@ document.getElementById('contactBtn')?.addEventListener('click', function() {
   }
 
   const btn = this;
+  if (!window.emailjs) {
+    showToast(ERREUR_ENVOI, '#e55a00');
+    return;
+  }
   btn.textContent = 'Envoi en cours...';
 
   emailjs.send('service_q6x3eva', 'template_4y90rzp', {
@@ -145,7 +152,7 @@ document.getElementById('contactBtn')?.addEventListener('click', function() {
     setTimeout(() => { btn.textContent = 'Envoyer'; btn.style.background = ''; }, 3000);
   }).catch(() => {
     btn.textContent = 'Envoyer';
-    showToast('Erreur lors de l\'envoi. Veuillez réessayer.', '#e55a00');
+    showToast(ERREUR_ENVOI, '#e55a00');
   });
 });
 
@@ -206,7 +213,7 @@ function openLightbox(photos, index) {
   });
 
   const closeBtn = document.createElement('button');
-  closeBtn.innerHTML = '✕';
+  closeBtn.textContent = '✕';
   closeBtn.style.cssText = 'position:absolute;top:20px;right:24px;background:transparent;border:none;color:white;font-size:28px;cursor:pointer;z-index:2;';
   closeBtn.addEventListener('click', () => fs.remove());
 
@@ -216,7 +223,7 @@ function openLightbox(photos, index) {
   /* BOUTONS ORDI UNIQUEMENT */
   if (window.innerWidth > 768) {
     const prev = document.createElement('button');
-    prev.innerHTML = '&#8249;';
+    prev.textContent = '\u2039';
     prev.style.cssText = 'position:absolute;left:24px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:none;color:white;font-size:48px;padding:12px 20px;border-radius:4px;cursor:pointer;z-index:2;';
     prev.addEventListener('click', () => {
       const currentIndex = Math.round(track.scrollLeft / window.innerWidth);
@@ -224,7 +231,7 @@ function openLightbox(photos, index) {
     });
 
     const next = document.createElement('button');
-    next.innerHTML = '&#8250;';
+    next.textContent = '\u203A';
     next.style.cssText = 'position:absolute;right:24px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:none;color:white;font-size:48px;padding:12px 20px;border-radius:4px;cursor:pointer;z-index:2;';
     next.addEventListener('click', () => {
       const currentIndex = Math.round(track.scrollLeft / window.innerWidth);
@@ -267,7 +274,7 @@ function openVideoLightbox(index) {
 
   function renderVideo(idx, direction) {
     const iframe = document.createElement('iframe');
-    iframe.src = `https://www.youtube.com/embed/${videos[idx].id}?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0`;
+    iframe.src = `https://www.youtube-nocookie.com/embed/${videos[idx].id}?autoplay=1&mute=0&controls=1&modestbranding=1&rel=0`;
     iframe.style.cssText = `
       width:90vw;height:80vh;border:none;border-radius:8px;
       position:absolute;
@@ -293,7 +300,7 @@ function openVideoLightbox(index) {
   }
 
   const closeBtn = document.createElement('button');
-  closeBtn.innerHTML = '✕';
+  closeBtn.textContent = '✕';
   closeBtn.style.cssText = 'position:absolute;top:20px;right:24px;background:transparent;border:none;color:white;font-size:28px;cursor:pointer;z-index:2;';
   closeBtn.addEventListener('click', () => fs.remove());
   fs.appendChild(closeBtn);
@@ -321,14 +328,14 @@ function openVideoLightbox(index) {
   /* BOUTONS SUR ORDI */
   if (window.innerWidth > 768) {
     const prev = document.createElement('button');
-    prev.innerHTML = '&#8249;';
+    prev.textContent = '\u2039';
     prev.style.cssText = 'position:absolute;left:24px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:none;color:white;font-size:48px;padding:12px 20px;border-radius:4px;cursor:pointer;z-index:2;';
     prev.addEventListener('click', () => {
       if (current > 0) { current--; renderVideo(current, 'right'); }
     });
 
     const next = document.createElement('button');
-    next.innerHTML = '&#8250;';
+    next.textContent = '\u203A';
     next.style.cssText = 'position:absolute;right:24px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,0.15);border:none;color:white;font-size:48px;padding:12px 20px;border-radius:4px;cursor:pointer;z-index:2;';
     next.addEventListener('click', () => {
       if (current < videos.length - 1) { current++; renderVideo(current, 'left'); }
@@ -348,7 +355,17 @@ document.getElementById('video-3').addEventListener('click', () => openVideoLigh
 document.getElementById('video-4').addEventListener('click', () => openVideoLightbox(3));
 
 /* RESERVATION */
-emailjs.init('Zc1UFU3ByImPSPq_3');
+if (window.emailjs) emailjs.init('Zc1UFU3ByImPSPq_3');
+
+/* Fermeture des modales (remplace les onclick du HTML) */
+document.querySelectorAll('.modale-close').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const m = document.getElementById(btn.dataset.close);
+    if (!m) return;
+    m.style.opacity = '0';
+    setTimeout(() => { m.style.display = 'none'; }, 400);
+  });
+});
 
 document.getElementById('btnReservation')?.addEventListener('click', () => {
   const modale = document.getElementById('modaleReservation');
@@ -358,7 +375,7 @@ document.getElementById('btnReservation')?.addEventListener('click', () => {
   setTimeout(() => { modale.style.opacity = '1'; }, 10);
 });
 
-document.getElementById('btnEnvoyerReservation').addEventListener('click', () => {
+document.getElementById('btnEnvoyerReservation')?.addEventListener('click', () => {
   const nom = document.getElementById('res-nom').value.trim();
   const prenom = document.getElementById('res-prenom').value.trim();
   const email = document.getElementById('res-email').value.trim();
@@ -368,6 +385,7 @@ document.getElementById('btnEnvoyerReservation').addEventListener('click', () =>
     showToast('Veuillez remplir tous les champs.', '#e55a00');
     return;
   }
+  if (!window.emailjs) { showToast(ERREUR_ENVOI, '#e55a00'); return; }
 
   // Email vers l'association
   emailjs.send('service_q6x3eva', 'template_6vf1yrb', {
@@ -389,7 +407,7 @@ document.getElementById('btnEnvoyerReservation').addEventListener('click', () =>
     document.getElementById('res-email').value = '';
     document.getElementById('res-places').value = '';
   }).catch(() => {
-    alert('Erreur lors de l\'envoi. Veuillez réessayer.');
+    showToast(ERREUR_ENVOI, '#e55a00');
   });
 });
 
@@ -402,7 +420,7 @@ document.getElementById('btnReservationConf')?.addEventListener('click', () => {
   setTimeout(() => { modale.style.opacity = '1'; }, 10);
 });
 
-document.getElementById('btnEnvoyerConference').addEventListener('click', () => {
+document.getElementById('btnEnvoyerConference')?.addEventListener('click', () => {
   const nom = document.getElementById('conf-nom').value.trim();
   const prenom = document.getElementById('conf-prenom').value.trim();
   const email = document.getElementById('conf-email').value.trim();
@@ -412,6 +430,7 @@ document.getElementById('btnEnvoyerConference').addEventListener('click', () => 
     showToast('Veuillez remplir tous les champs.', '#e55a00');
     return;
   }
+  if (!window.emailjs) { showToast(ERREUR_ENVOI, '#e55a00'); return; }
 
   // Email vers l'association
   emailjs.send('service_q6x3eva', 'template_6vf1yrb', {
@@ -433,7 +452,7 @@ document.getElementById('btnEnvoyerConference').addEventListener('click', () => 
     document.getElementById('conf-email').value = '';
     document.getElementById('conf-places').value = '';
   }).catch(() => {
-    showToast('Erreur lors de l\'envoi. Veuillez réessayer.', '#e55a00');
+    showToast(ERREUR_ENVOI, '#e55a00');
   });
 });
 

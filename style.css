@@ -1818,3 +1818,5 @@ img { max-width: 100%; }
   font-family: 'Montserrat', 'DM Sans', Helvetica, Arial, sans-serif;
   font-weight: 800; letter-spacing: 1px;
 }
+.section-title em.em-slogan { font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff; font-size: 1.35em; }
+.section-title .caps-sans { color: var(--orange); }

@@ -1594,37 +1594,6 @@ img { max-width: 100%; }
 .form-privacy { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 12px; text-align: center; }
 .form-privacy a { color: rgba(255,255,255,0.75); }
 
-/* ── Bandeau cookies ── */
-.cookie-banner {
-  position: fixed; left: 16px; right: 16px; bottom: 16px; z-index: 99990;
-  max-width: 760px; margin: 0 auto;
-  background: #0a1628; color: #fff;
-  border: 1px solid rgba(255,255,255,0.12); border-top: 3px solid var(--orange);
-  border-radius: 8px; box-shadow: 0 12px 40px rgba(0,0,0,0.45);
-  padding: 18px 20px; display: flex; align-items: center; gap: 20px;
-  font-family: 'DM Sans', Helvetica, Arial, sans-serif;
-  opacity: 0; transform: translateY(20px); transition: opacity .4s ease, transform .4s ease;
-}
-.cookie-banner--visible { opacity: 1; transform: translateY(0); }
-.cookie-banner__text { margin: 0; font-size: 13px; line-height: 1.55; color: rgba(255,255,255,0.85); }
-.cookie-banner__text a { color: #fff; }
-.cookie-banner__actions { display: flex; gap: 10px; flex-shrink: 0; }
-.cookie-btn {
-  font-family: Helvetica, Arial, sans-serif; font-size: 11px; font-weight: 700;
-  letter-spacing: 2px; text-transform: uppercase; cursor: pointer;
-  padding: 11px 18px; border-radius: 4px; border: 1.5px solid var(--orange);
-  transition: background .2s, color .2s;
-}
-.cookie-btn--refuser { background: transparent; color: #fff; border-color: rgba(255,255,255,0.6); }
-.cookie-btn--refuser:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
-.cookie-btn--accepter { background: var(--orange); color: #fff; }
-.cookie-btn--accepter:hover { background: transparent; color: var(--orange); }
-.cookie-btn:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
-@media (max-width: 640px) {
-  .cookie-banner { flex-direction: column; align-items: stretch; gap: 14px; left: 10px; right: 10px; bottom: 10px; padding: 16px; }
-  .cookie-banner__actions .cookie-btn { flex: 1; }
-}
-
 /* ── Dates du haut de page toujours sur une seule ligne ── */
 .hero__dates { flex-wrap: nowrap; }
 .hero__dates-nums, .hero__dates-mois { white-space: nowrap; }

@@ -1814,3 +1814,7 @@ img { max-width: 100%; }
   font-family: 'Montserrat', 'DM Sans', Helvetica, Arial, sans-serif;
   font-weight: 800; font-size: 1em; letter-spacing: 1px;
 }
+.section-title .caps-sans {
+  font-family: 'Montserrat', 'DM Sans', Helvetica, Arial, sans-serif;
+  font-weight: 800; letter-spacing: 1px;
+}

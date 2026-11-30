@@ -1,3 +1,17 @@
+/* Actualisation de la page : on repart toujours du haut (accueil).
+   Les liens directs vers une section (ex. /#programme) restent valables. */
+(function () {
+  try {
+    var nav = performance.getEntriesByType && performance.getEntriesByType('navigation')[0];
+    if (nav && nav.type === 'reload') {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+      window.scrollTo(0, 0);
+      window.addEventListener('load', function () { window.scrollTo(0, 0); });
+    }
+  } catch (e) {}
+})();
+
 (function() {
   var splash = document.getElementById('splash');
   var path = document.getElementById('wave-path');

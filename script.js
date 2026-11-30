@@ -533,3 +533,77 @@ document.addEventListener('click', (e) => {
   frame.addEventListener('touchstart', stopTimer, { passive: true });
   frame.addEventListener('touchend', startTimer, { passive: true });
 })();
+
+/* ── COVER FLOW (ordinateur) : image principale au centre, précédente à gauche, suivante à droite ── */
+(function() {
+  const track = document.getElementById('visuelsTrack');
+  const frame = document.querySelector('.visuels-frame');
+  if (!track || !frame) return;
+  const imgs = Array.from(track.querySelectorAll('.visuels-slide img'))
+    .filter((img, i, arr) => arr.findIndex(o => o.getAttribute('src') === img.getAttribute('src')) === i);
+  const n = imgs.length;
+  if (n < 3) return;
+
+  const cf = document.createElement('div');
+  cf.className = 'coverflow';
+  cf.setAttribute('aria-roledescription', 'carrousel');
+  const stage = document.createElement('div');
+  stage.className = 'cf-stage';
+  const slides = imgs.map((img, i) => {
+    const s = document.createElement('div');
+    s.className = 'cf-slide';
+    const c = document.createElement('img');
+    c.src = img.getAttribute('src');
+    c.alt = img.alt || '';
+    c.loading = 'lazy';
+    c.decoding = 'async';
+    s.appendChild(c);
+    s.addEventListener('click', () => {
+      const off = offset(i);
+      if (off === -1) go(current - 1);
+      else if (off === 1) go(current + 1);
+    });
+    stage.appendChild(s);
+    return s;
+  });
+  const prev = document.createElement('button');
+  prev.type = 'button'; prev.className = 'cf-nav cf-prev'; prev.setAttribute('aria-label', 'Image précédente'); prev.textContent = '‹';
+  const next = document.createElement('button');
+  next.type = 'button'; next.className = 'cf-nav cf-next'; next.setAttribute('aria-label', 'Image suivante'); next.textContent = '›';
+  prev.addEventListener('click', () => go(current - 1));
+  next.addEventListener('click', () => go(current + 1));
+  cf.appendChild(stage); cf.appendChild(prev); cf.appendChild(next);
+  frame.parentNode.insertBefore(cf, frame.nextSibling);
+
+  let current = 0;
+  function offset(i) {
+    let d = (i - current) % n;
+    if (d < -n / 2) d += n;
+    if (d > n / 2) d -= n;
+    return d;
+  }
+  function render() {
+    slides.forEach((s, i) => {
+      const d = offset(i);
+      s.className = 'cf-slide ' + (d === 0 ? 'is-center' : d === -1 ? 'is-prev' : d === 1 ? 'is-next' : d < 0 ? 'is-far-prev' : 'is-far-next');
+      s.setAttribute('aria-hidden', d === 0 ? 'false' : 'true');
+    });
+  }
+  function go(i) { current = (i + n) % n; render(); restart(); }
+
+  let timer = null;
+  const desktop = window.matchMedia('(min-width: 900px)');
+  function restart() {
+    if (timer) clearInterval(timer);
+    timer = desktop.matches ? setInterval(() => { current = (current + 1) % n; render(); }, 4500) : null;
+  }
+  cf.addEventListener('mouseenter', () => { if (timer) clearInterval(timer); timer = null; });
+  cf.addEventListener('mouseleave', restart);
+  cf.tabIndex = 0;
+  cf.addEventListener('keydown', e => {
+    if (e.key === 'ArrowLeft') go(current - 1);
+    if (e.key === 'ArrowRight') go(current + 1);
+  });
+  if (desktop.addEventListener) desktop.addEventListener('change', restart);
+  render(); restart();
+})();

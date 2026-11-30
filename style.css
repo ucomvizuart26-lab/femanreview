@@ -534,7 +534,7 @@ img { max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("images/Bg-africantribal-motif.png");
+  background-image: url("images/Bg-africantribal-motif.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1482,7 +1482,7 @@ img { max-width: 100%; }
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url("images/Bg-africantribal-motif.png");
+  background-image: url("images/Bg-africantribal-motif.jpg");
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;

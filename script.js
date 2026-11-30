@@ -174,6 +174,21 @@ document.querySelectorAll('.galerie-back').forEach(btn => {
     document.body.style.overflow = '';
   });
 });
+/* Ouvrir une page plein écran depuis un bouton (équipe) */
+document.querySelectorAll('[data-open-page]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const page = document.getElementById(btn.dataset.openPage);
+    if (!page) return;
+    page.classList.add('open');
+    page.scrollTop = 0;
+    document.body.style.overflow = 'hidden';
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  const open = document.querySelector('.galerie-page.open');
+  if (open) { open.classList.remove('open'); document.body.style.overflow = ''; }
+});
 /* PHOTO FULLSCREEN LIGHTBOX */
 function openLightbox(photos, index) {
   const fs = document.createElement('div');

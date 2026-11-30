@@ -1820,3 +1820,62 @@ img { max-width: 100%; }
 }
 .section-title em.em-slogan { font-family: 'Great Vibes', cursive; font-weight: 400; color: #fff; font-size: 1.35em; }
 .section-title .caps-sans { color: var(--orange); }
+
+/* ══ ÉQUIPE : bande de visages (tous à égalité) + page plein écran ══ */
+.equipe-faces {
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 22px 18px;
+  max-width: 900px; margin: 48px auto 0;
+}
+.equipe-break { flex-basis: 100%; height: 0; }
+.equipe-break.eb-m { display: none; }
+.equipe-face {
+  --face: min(96px, calc((100vw - 64px - 108px) / 7));
+  position: relative; width: var(--face); padding: 0; border: 0; background: none; cursor: pointer;
+  display: flex; flex-direction: column; align-items: center; font: inherit;
+}
+.equipe-face-img {
+  width: var(--face); height: var(--face); border-radius: 50%; background-size: cover; background-position: center; background-color: #1a2b44;
+  box-shadow: 0 0 0 3px #0a1628, 0 0 0 4.5px rgba(255,255,255,0.18);
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.equipe-face:hover .equipe-face-img, .equipe-face:focus-visible .equipe-face-img {
+  transform: translateY(-4px) scale(1.06);
+  box-shadow: 0 0 0 3px #0a1628, 0 0 0 5px var(--orange), 0 12px 24px rgba(0,0,0,0.4);
+}
+.equipe-face:focus-visible { outline: none; }
+.equipe-face-name {
+  position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 4px);
+  white-space: nowrap; font-size: 12px; font-weight: 600; color: #fff;
+  background: var(--orange); padding: 5px 10px; border-radius: 4px; z-index: 3;
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s;
+}
+.equipe-face:hover .equipe-face-name, .equipe-face:focus-visible .equipe-face-name { opacity: 1; transform: translate(-50%, 0); }
+.equipe-cta { text-align: center; margin-top: 48px; }
+.btn-equipe {
+  display: inline-flex; align-items: center; gap: 10px;
+  font-family: Helvetica, Arial, sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+  color: #fff; background: var(--orange); border: 1.5px solid var(--orange);
+  padding: 15px 30px; border-radius: 4px; cursor: pointer; transition: background .3s, color .3s, gap .3s;
+}
+.btn-equipe:hover { background: transparent; color: var(--orange); gap: 16px; }
+.btn-equipe:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+.equipe-page { background: #0a1628; }
+.equipe-page-body { max-width: 1100px; margin: 0 auto; }
+.equipe-page .equipe-featured { margin: 0 auto 28px; }
+@media (max-width: 768px) {
+  .equipe-faces { gap: 12px 10px; margin-top: 32px; max-width: 340px; }
+  .equipe-face { --face: min(56px, calc((100vw - 64px - 44px) / 5)); }
+  .equipe-break.eb-d { display: none; }
+  .equipe-break.eb-m { display: block; }
+  .equipe-page .galerie-page-header { gap: 18px; }
+  .equipe-page .galerie-page-header h2 { font-size: 20px; }
+  .equipe-face-name { display: none; }
+  .equipe-cta { margin-top: 32px; }
+  .btn-equipe { width: 100%; justify-content: center; }
+}
+
+/* Téléphone : « J'y serai » déjà présent sous les dates, on ne le répète pas sous le compte à rebours */
+@media (max-width: 768px) {
+  .countdown-section .btn-row .btn-reservation { display: none; }
+}
